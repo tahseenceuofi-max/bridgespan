@@ -1,0 +1,37 @@
+cff-version: 1.2.0
+message: "If you use this dataset, please cite it as below."
+type: dataset
+title: "BridgeSpan: a harmonized U.S. National Bridge Inventory panel, 1992–2026"
+version: "1.1.0"
+doi: "10.5281/zenodo.24915907"
+url: "https://doi.org/10.5281/zenodo.24915907"
+identifiers:
+  - type: doi
+    value: "10.5281/zenodo.24875567"
+    description: "Version 1.0.0, the first release. Each later version has its own DOI on Zenodo."
+date-released: "2026-12-06"
+license: CC-BY-4.0
+authors:
+  - family-names: "Talukder"
+    given-names: "Mohd Tahseen Islam"
+    orcid: "https://orcid.org/0009-0008-1834-8343"
+    email: "talu7809@vandals.uidaho.edu"
+    affiliation: "Department of Civil and Environmental Engineering, University of Idaho, Moscow, ID, USA"
+  - family-names: "Sajib"
+    given-names: "Mahabub Hasan"
+    orcid: "https://orcid.org/0009-0007-3181-0638"
+    email: "saji1958@vandals.uidaho.edu"
+    affiliation: "Department of Civil and Environmental Engineering, University of Idaho, Moscow, ID, USA"
+contact:
+  - family-names: "Sajib"
+    given-names: "Mahabub Hasan"
+    email: "saji1958@vandals.uidaho.edu"
+abstract: "BridgeSpan is a harmonized bridge-year panel of the U.S. National Bridge Inventory from 1992 to 2026 (21,063,153 records, 848,215 bridges). It bridges FHWA's 1995 Coding Guide format (1992-2025) and the new SNBI format (2026) with one set of variables, units and codes, follows bridges across renumberings, provides 20,191,453 year-to-year rating pairs with a fixed train/validation/test split, and is checked against FHWA's published bridge counts and Good/Fair/Poor totals."
+keywords:
+  - National Bridge Inventory
+  - SNBI
+  - bridge condition
+  - deterioration modeling
+  - infrastructure
+  - panel data
+  - FHWA

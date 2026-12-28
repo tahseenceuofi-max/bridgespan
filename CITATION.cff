@@ -35,3 +35,14 @@ keywords:
   - infrastructure
   - panel data
   - FHWA
+references:
+  - type: software
+    title: "BridgeSpan Explorer: an interactive view of U.S. highway bridge condition, 1992–2026"
+    version: "1.0.0"
+    year: 2026
+    doi: "10.5281/zenodo.24876235"
+    authors:
+      - family-names: "Talukder"
+        given-names: "Mohd Tahseen Islam"
+      - family-names: "Sajib"
+        given-names: "Mahabub Hasan"

@@ -4,7 +4,22 @@
 
 **Version 1.1.0 · Released 2026-12-06 · License CC BY 4.0**
 
-This repository holds the code, documentation, figures, validation tables and a small sample. The full data (2.0 GB) are on Zenodo: [https://doi.org/10.5281/zenodo.24915907](https://doi.org/10.5281/zenodo.24915907). An interactive view is in the [BridgeSpan Explorer](https://doi.org/10.5281/zenodo.24876235).
+This repository holds the code, documentation, figures, validation tables and a small sample. The full data (2.0 GB) are on Zenodo: [https://doi.org/10.5281/zenodo.24915907](https://doi.org/10.5281/zenodo.24915907). 
+
+## Use it online: BridgeSpan Explorer
+
+**[Open the BridgeSpan Explorer](https://tahseenceuofi-max.github.io/bridgespan/)** in any browser. It is free, open source and needs no account or installation.
+
+It shows, for every state: bridge condition since 1992, ratings that changed without a new inspection, how complete the first SNBI year is, and how long ratings last before they drop. The page is the single file [`index.html`](index.html), so you can also download it and use it offline. Its tables and the scripts behind them are archived at [https://doi.org/10.5281/zenodo.24876235](https://doi.org/10.5281/zenodo.24876235).
+
+## Terms of use: cite all three
+
+BridgeSpan and the Explorer are free to use under CC BY 4.0, which requires credit. If you use the data, or a number, table or figure from the Explorer, cite:
+
+1. **Dataset:** Talukder, M. T. I., & Sajib, M. H. (2026). *BridgeSpan: a harmonized U.S. National Bridge Inventory panel, 1992–2026* (Version 1.1.0) [Data set]. Zenodo. https://doi.org/10.5281/zenodo.24915907
+2. **Explorer:** Talukder, M. T. I., & Sajib, M. H. (2026). *BridgeSpan Explorer: an interactive view of U.S. highway bridge condition, 1992–2026* (Version 1.0.0) [Interactive dashboard]. Zenodo. https://doi.org/10.5281/zenodo.24876235
+3. **Paper:** Talukder, M. T. I., & Sajib, M. H. (2026). *BridgeSpan: A harmonized 35-year inspection data set of U.S. highway bridges and benchmark data for deterioration models*. Manuscript in preparation. The published reference will be added here.
+
 
 The DOI of this version is [10.5281/zenodo.24915907](https://doi.org/10.5281/zenodo.24915907). Version 1.0.0 is [10.5281/zenodo.24875567](https://doi.org/10.5281/zenodo.24875567). The data files are the same in both versions (see Versions).
 
@@ -32,8 +47,9 @@ As a result, anyone who wants to follow bridges over time has to rebuild the sam
 
 The data files are too large for a Git repository. Download them from Zenodo: [https://doi.org/10.5281/zenodo.24915907](https://doi.org/10.5281/zenodo.24915907). Checksums are in `docs/SHA256SUMS.txt`.
 
-| Folder here | Contents |
+| Here | Contents |
 |---|---|
+| `index.html` | The BridgeSpan Explorer |
 | `code/` | Every script that builds the dataset from FHWA's files, the baseline and the further analyses (start with `code/README_code.md`) |
 | `docs/` | Codebook, machine-readable description, checksums of the Zenodo files |
 | `figures/` | Five figures (PNG and PDF) |
@@ -194,9 +210,7 @@ The share of routine inspections made within 24 months of the previous one rose 
 
 ## License and citation
 
-The data are licensed under the [Creative Commons Attribution 4.0 International license](https://creativecommons.org/licenses/by/4.0/). The source NBI files are works of the U.S. Government. If you use BridgeSpan, please cite:
-
-> Talukder, M. T. I., & Sajib, M. H. (2026). *BridgeSpan: a harmonized U.S. National Bridge Inventory panel, 1992–2026* (Version 1.1.0) [Data set]. Zenodo. https://doi.org/10.5281/zenodo.24915907
+The data are licensed under the [Creative Commons Attribution 4.0 International license](https://creativecommons.org/licenses/by/4.0/). The source NBI files are works of the U.S. Government. How to cite: see [Terms of use](#terms-of-use-cite-all-three).
 
 Please also acknowledge the source: Federal Highway Administration, National Bridge Inventory, https://www.fhwa.dot.gov/bridge/nbi.cfm.
 

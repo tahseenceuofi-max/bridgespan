@@ -1,0 +1,13 @@
+component,evaluated_on,model,train_pairs,test_pairs,drop_rate_pct,auroc,average_precision,brier
+deck,test_1993_2025,markov_rating_only,1722573,1641581,10.95,0.6489,0.1806,0.09352
+deck,test_1993_2025,gradient_boosted_trees,1722573,1641581,10.95,0.7561,0.3372,0.08581
+deck,test_2026_format_change,markov_rating_only,1722573,45167,9.88,0.678,0.18,0.08485
+deck,test_2026_format_change,gradient_boosted_trees,1722573,45167,9.88,0.7321,0.265,0.08206
+superstructure,test_1993_2025,markov_rating_only,1741404,1659490,9.92,0.6206,0.1494,0.08709
+superstructure,test_1993_2025,gradient_boosted_trees,1741404,1659490,9.92,0.7444,0.3099,0.07977
+superstructure,test_2026_format_change,markov_rating_only,1741404,45725,9.9,0.6362,0.1658,0.08611
+superstructure,test_2026_format_change,gradient_boosted_trees,1741404,45725,9.9,0.7052,0.2333,0.08433
+substructure,test_1993_2025,markov_rating_only,1742586,1660663,10.13,0.6119,0.1498,0.08879
+substructure,test_1993_2025,gradient_boosted_trees,1742586,1660663,10.13,0.7435,0.3069,0.08148
+substructure,test_2026_format_change,markov_rating_only,1742586,45758,10.55,0.6472,0.1863,0.09076
+substructure,test_2026_format_change,gradient_boosted_trees,1742586,45758,10.55,0.7127,0.2493,0.08901

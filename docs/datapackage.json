@@ -1,0 +1,366 @@
+{
+ "name": "bridgespan",
+ "title": "BridgeSpan: a harmonized U.S. National Bridge Inventory panel, 1992–2026",
+ "version": "1.1.0",
+ "homepage": "https://doi.org/10.5281/zenodo.24875567",
+ "licenses": [
+  {
+   "name": "CC-BY-4.0",
+   "path": "https://creativecommons.org/licenses/by/4.0/"
+  }
+ ],
+ "contributors": [
+  {
+   "title": "Mohd Tahseen Islam Talukder",
+   "path": "https://orcid.org/0009-0008-1834-8343",
+   "role": "author"
+  },
+  {
+   "title": "Mahabub Hasan Sajib",
+   "path": "https://orcid.org/0009-0007-3181-0638",
+   "role": "author"
+  }
+ ],
+ "sources": [
+  {
+   "title": "FHWA National Bridge Inventory",
+   "path": "https://www.fhwa.dot.gov/bridge/nbi.cfm"
+  }
+ ],
+ "description": "BridgeSpan is a harmonized bridge-year panel of the U.S. National Bridge Inventory from 1992 to 2026 (21,063,153 records, 848,215 bridges). It bridges FHWA's 1995 Coding Guide format (1992-2025) and the new SNBI format (2026) with one set of variables, units and codes, follows bridges across renumberings, provides 20,191,453 year-to-year rating pairs with a fixed train/validation/test split, and is checked against FHWA's published bridge counts and Good/Fair/Poor totals.",
+ "resources": [
+  {
+   "name": "panel",
+   "path": [
+    "bridgespan_panel_1992_2003_parquet.zip",
+    "bridgespan_panel_2004_2015_parquet.zip",
+    "bridgespan_panel_2016_2026_parquet.zip"
+   ],
+   "format": "parquet",
+   "description": "One Parquet file per year, 1992-2026, in three zip parts",
+   "schema": {
+    "fields": [
+     {
+      "name": "year",
+      "type": "integer",
+      "description": "calendar year - Panel partition key (folder year=YYYY)."
+     },
+     {
+      "name": "bridge_uid",
+      "type": "string",
+      "description": "SS:number - Stable identifier across years and across renumberings (see link_method). A ~YYYY suffix marks a number reused for a different bridge."
+     },
+     {
+      "name": "state_fips",
+      "type": "integer",
+      "description": "2-digit state FIPS - Item 1 carries a third digit (FHWA region) that is dropped."
+     },
+     {
+      "name": "bridge_id",
+      "type": "string",
+      "description": "as submitted - Structure number exactly as submitted."
+     },
+     {
+      "name": "link_method",
+      "type": "string",
+      "description": "first_year | exact | exact_gap | location | location_lookback | leading_zeros | previous_id | new - exact: same number as the year before; exact_gap: same number after a gap of 2+ years; location: unique match within 100 m with year built within 1 year and length within 20%; location_lookback: the same rule using a record or a location from up to 3 years earlier; leading_zeros: equal after removing leading zeros; previous_id: through B.ID.03; new: not found."
+     },
+     {
+      "name": "previous_id",
+      "type": "string",
+      "description": "as submitted - Previous bridge number reported in SNBI."
+     },
+     {
+      "name": "source_format",
+      "type": "string",
+      "description": "CG | SNBI - Format of the source record."
+     },
+     {
+      "name": "format_transition",
+      "type": "boolean",
+      "description": "True for 2026 - 2026 is the first SNBI year. Year-to-year changes 2025 to 2026 mix real change with the change of format."
+     },
+     {
+      "name": "county",
+      "type": "integer",
+      "description": "3-digit county FIPS"
+     },
+     {
+      "name": "lat",
+      "type": "number",
+      "description": "decimal degrees - Null when impossible or outside the state's bounding box. bridges.parquet gives the best location per bridge."
+     },
+     {
+      "name": "lon",
+      "type": "number",
+      "description": "decimal degrees (west negative)"
+     },
+     {
+      "name": "coord_encoding",
+      "type": "string",
+      "description": "dms | decimal | dms_repaired | decimal_repaired - Some state-years submitted decimal degrees in the DMS field; see README."
+     },
+     {
+      "name": "owner",
+      "type": "string",
+      "description": "SNBI owner code (e.g. S01 State DOT; L01 county) - Coding Guide owners are expressed in SNBI codes so both eras share one scale."
+     },
+     {
+      "name": "nhs",
+      "type": "boolean",
+      "description": "True = on the National Highway System"
+     },
+     {
+      "name": "year_built",
+      "type": "integer",
+      "description": "year - Null when outside 1700 to file year + 1."
+     },
+     {
+      "name": "year_reconstructed",
+      "type": "integer",
+      "description": "year - FHWA maps Item 106 to B.W.02. Native SNBI records report every kind of work (deck; joints; railings...), a broader notion than Item 106; see work_code_snbi. Null when before year_built or after file year + 1."
+     },
+     {
+      "name": "adt",
+      "type": "integer",
+      "description": "vehicles per day"
+     },
+     {
+      "name": "adt_year",
+      "type": "integer",
+      "description": "year"
+     },
+     {
+      "name": "material_class",
+      "type": "string",
+      "description": "CR concrete; CP prestressed concrete; S steel; T timber; M masonry; AI aluminum/iron/other; X other - Common denominator of both material codings."
+     },
+     {
+      "name": "spans_main",
+      "type": "integer",
+      "description": "count"
+     },
+     {
+      "name": "max_span_ft",
+      "type": "number",
+      "description": "feet"
+     },
+     {
+      "name": "length_ft",
+      "type": "number",
+      "description": "feet"
+     },
+     {
+      "name": "deck_width_ft",
+      "type": "number",
+      "description": "feet"
+     },
+     {
+      "name": "deck_area_sqft",
+      "type": "number",
+      "description": "square feet - Same rule FHWA uses for its Good/Fair/Poor area tables."
+     },
+     {
+      "name": "deck",
+      "type": "string",
+      "description": "0-9 or N - Condition ratings are kept exactly as reported."
+     },
+     {
+      "name": "superstructure",
+      "type": "string",
+      "description": "0-9 or N"
+     },
+     {
+      "name": "substructure",
+      "type": "string",
+      "description": "0-9 or N"
+     },
+     {
+      "name": "channel",
+      "type": "string",
+      "description": "0-9 or N - SNBI redefined the channel rating; compare across 2025 to 2026 with care (format_transition)."
+     },
+     {
+      "name": "culvert",
+      "type": "string",
+      "description": "0-9 or N"
+     },
+     {
+      "name": "lowest_rating",
+      "type": "string",
+      "description": "0-9 - Computed the same way in every year."
+     },
+     {
+      "name": "condition_class",
+      "type": "string",
+      "description": "G | F | P - 23 CFR 490 Subpart D rule; computed identically for every year so the series is consistent."
+     },
+     {
+      "name": "condition_class_reported",
+      "type": "string",
+      "description": "G | F | P - FHWA's own field where it exists."
+     },
+     {
+      "name": "posting_class",
+      "type": "string",
+      "description": "OPEN | POSTED | POSTING_NEEDED | CLOSED | NOT_OPEN | OTHER (unrecognized code)"
+     },
+     {
+      "name": "routine_insp_ym",
+      "type": "integer",
+      "description": "YYYYMM - Null in 2026 for bridges with no inspection event in the SNBI file (about 15%; several states list events only for bridges inspected since SNBI reporting began)."
+     },
+     {
+      "name": "insp_interval_months",
+      "type": "integer",
+      "description": "months"
+     },
+     {
+      "name": "scour_critical",
+      "type": "integer",
+      "description": "1 = scour critical; 0 = not; null = unknown or not assessed"
+     },
+     {
+      "name": "inv_rf",
+      "type": "number",
+      "description": "rating factor - FHWA crosswalk rule for B.LR.05. Capped at 3.06 to 3.08 by the 3-digit Coding Guide field."
+     },
+     {
+      "name": "opr_rf",
+      "type": "number",
+      "description": "rating factor"
+     },
+     {
+      "name": "rating_method",
+      "type": "string",
+      "description": "as submitted - Codes differ between formats."
+     },
+     {
+      "name": "material_code_snbi",
+      "type": "string",
+      "description": "SNBI code - Raw SNBI code including temporary -T codes."
+     },
+     {
+      "name": "scour_code_snbi",
+      "type": "string",
+      "description": "SNBI code"
+     },
+     {
+      "name": "scour_vuln_snbi",
+      "type": "string",
+      "description": "SNBI code"
+     },
+     {
+      "name": "posting_code_snbi",
+      "type": "string",
+      "description": "SNBI code"
+     },
+     {
+      "name": "work_code_snbi",
+      "type": "string",
+      "description": "SNBI code(s) - Work-type codes joined by |, e.g. DK3|SP3|SB3."
+     },
+     {
+      "name": "temp_codes",
+      "type": "integer",
+      "description": "count - Temporary codes are allowed in 2026-2027 while states finish the transition."
+     },
+     {
+      "name": "functional_class",
+      "type": "integer",
+      "description": "1 Interstate; 2 other freeway or expressway; 3 other principal arterial; 4 minor arterial; 5 collector (major or minor); 7 local - Major and minor collectors are merged because Item 26 does not separate them in urban areas."
+     },
+     {
+      "name": "urban",
+      "type": "boolean",
+      "description": "True = urban - Null in 2026 where the state left B.H.02 empty."
+     },
+     {
+      "name": "lanes_on",
+      "type": "integer",
+      "description": "lanes carried by the bridge"
+     },
+     {
+      "name": "detour_mi",
+      "type": "number",
+      "description": "miles; 999 = 199 km or more - FHWA crosswalk rule: 199 becomes 999."
+     },
+     {
+      "name": "aadt_truck",
+      "type": "integer",
+      "description": "trucks per day - FHWA crosswalk rule for B.H.10."
+     },
+     {
+      "name": "skew_deg",
+      "type": "integer",
+      "description": "degrees; 99 = major variation in skew"
+     },
+     {
+      "name": "design_type",
+      "type": "string",
+      "description": "SNBI span type code (e.g. G02; S01; GB-T) - Codes ending in -T are FHWA transition codes that cover several SNBI codes."
+     },
+     {
+      "name": "design_class",
+      "type": "string",
+      "description": "slab | girder | box_girder | frame | truss | arch | cable | movable | culvert | other - Common denominator of both codings."
+     },
+     {
+      "name": "deck_type",
+      "type": "string",
+      "description": "concrete_cip | concrete_precast | steel | timber | aluminum | other | none - none = no deck (culverts and filled structures)."
+     },
+     {
+      "name": "wearing_surface",
+      "type": "string",
+      "description": "none | concrete_monolithic | concrete_overlay | polymer | bituminous | timber | gravel | other - Null when the structure has no deck."
+     },
+     {
+      "name": "deck_protection",
+      "type": "string",
+      "description": "none | membrane | admixture | coating | other - coating appears only in SNBI records."
+     },
+     {
+      "name": "rebar_protection",
+      "type": "string",
+      "description": "none | epoxy | galvanized | other_coating | cathodic | corrosion_resistant_bar | other - corrosion_resistant_bar (stainless, high-chromium, FRP) appears only in SNBI records."
+     },
+     {
+      "name": "dup_id_in_year",
+      "type": "boolean",
+      "description": "True = the bridge number appears more than once in this state-year - Usually twin structures or federal and state copies; excluded from transitions."
+     }
+    ],
+    "primaryKey": [
+     "year",
+     "bridge_uid"
+    ]
+   }
+  },
+  {
+   "name": "panel_csv",
+   "path": [
+    "bridgespan_panel_1992_2003_csv.zip",
+    "bridgespan_panel_2004_2015_csv.zip",
+    "bridgespan_panel_2016_2026_csv.zip"
+   ],
+   "format": "csv",
+   "description": "One CSV file per year, 1992-2026, in three zip parts"
+  },
+  {
+   "name": "bridges",
+   "path": "bridgespan_bridges.parquet",
+   "format": "parquet"
+  },
+  {
+   "name": "transitions",
+   "path": "bridgespan_transitions.parquet",
+   "format": "parquet"
+  },
+  {
+   "name": "codebook",
+   "path": "codebook.csv",
+   "format": "csv"
+  }
+ ]
+}

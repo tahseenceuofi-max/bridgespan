@@ -1,0 +1,824 @@
+{
+ "1": {
+  "name": "State Code",
+  "start": 1,
+  "end": 3,
+  "type": "3/N"
+ },
+ "8": {
+  "name": "Structure Number",
+  "start": 4,
+  "end": 18,
+  "type": "15/AN"
+ },
+ "5": {
+  "name": "Inventory Route",
+  "start": 19,
+  "end": 27,
+  "type": "9/AN"
+ },
+ "5A": {
+  "name": "Record Type",
+  "start": 19,
+  "end": 19,
+  "type": "1/AN"
+ },
+ "5B": {
+  "name": "Route Signing Prefix",
+  "start": 20,
+  "end": 20,
+  "type": "1/N"
+ },
+ "5C": {
+  "name": "Designated Level of Service",
+  "start": 21,
+  "end": 21,
+  "type": "1/N"
+ },
+ "5D": {
+  "name": "Route Number",
+  "start": 22,
+  "end": 26,
+  "type": "5/AN"
+ },
+ "5E": {
+  "name": "Directional Suffix",
+  "start": 27,
+  "end": 27,
+  "type": "1/N"
+ },
+ "2": {
+  "name": "Highway Agency District",
+  "start": 28,
+  "end": 29,
+  "type": "2/AN"
+ },
+ "3": {
+  "name": "County (Parish) Code",
+  "start": 30,
+  "end": 32,
+  "type": "3/N"
+ },
+ "4": {
+  "name": "Place Code",
+  "start": 33,
+  "end": 37,
+  "type": "5/N"
+ },
+ "6": {
+  "name": "Features Intersected",
+  "start": 38,
+  "end": 62,
+  "type": "25/AN"
+ },
+ "6A": {
+  "name": "Features Intersected",
+  "start": 38,
+  "end": 61,
+  "type": "24/AN"
+ },
+ "6B": {
+  "name": "Critical Facility Indicator",
+  "start": 62,
+  "end": 62,
+  "type": "1/AN"
+ },
+ "7": {
+  "name": "Facility Carried By Structure",
+  "start": 63,
+  "end": 80,
+  "type": "18/AN"
+ },
+ "9": {
+  "name": "Location",
+  "start": 81,
+  "end": 105,
+  "type": "25/AN"
+ },
+ "10": {
+  "name": "Inventory Rte, Min Vert Clearance",
+  "start": 106,
+  "end": 109,
+  "type": "4/N"
+ },
+ "11": {
+  "name": "Kilometerpoint",
+  "start": 110,
+  "end": 116,
+  "type": "7/N"
+ },
+ "12": {
+  "name": "Base Highway Network",
+  "start": 117,
+  "end": 117,
+  "type": "1/N"
+ },
+ "13": {
+  "name": "Inventory Route, Subroute Number",
+  "start": 118,
+  "end": 129,
+  "type": "12/AN"
+ },
+ "13A": {
+  "name": "LRS Inventory Route",
+  "start": 118,
+  "end": 127,
+  "type": "10/AN"
+ },
+ "13B": {
+  "name": "Subroute Number",
+  "start": 128,
+  "end": 129,
+  "type": "2/N"
+ },
+ "16": {
+  "name": "Latitude",
+  "start": 130,
+  "end": 137,
+  "type": "8/N"
+ },
+ "17": {
+  "name": "Longitude",
+  "start": 138,
+  "end": 146,
+  "type": "9/N"
+ },
+ "19": {
+  "name": "Bypass/Detour Length",
+  "start": 147,
+  "end": 149,
+  "type": "3/N"
+ },
+ "20": {
+  "name": "Toll",
+  "start": 150,
+  "end": 150,
+  "type": "1/N"
+ },
+ "21": {
+  "name": "Maintenance Responsibility",
+  "start": 151,
+  "end": 152,
+  "type": "2/N"
+ },
+ "22": {
+  "name": "Owner",
+  "start": 153,
+  "end": 154,
+  "type": "2/N"
+ },
+ "26": {
+  "name": "Functional Class Of Inventory Rte.",
+  "start": 155,
+  "end": 156,
+  "type": "2/N"
+ },
+ "27": {
+  "name": "Year Built",
+  "start": 157,
+  "end": 160,
+  "type": "4/N"
+ },
+ "28": {
+  "name": "Lanes On/Under Structure",
+  "start": 161,
+  "end": 164,
+  "type": "4/N"
+ },
+ "28A": {
+  "name": "Lanes On Structure",
+  "start": 161,
+  "end": 162,
+  "type": "2/N"
+ },
+ "28B": {
+  "name": "Lanes Under Structure",
+  "start": 163,
+  "end": 164,
+  "type": "2/N"
+ },
+ "29": {
+  "name": "Average Daily Traffic",
+  "start": 165,
+  "end": 170,
+  "type": "6/N"
+ },
+ "30": {
+  "name": "Year Of Average Daily Traffic",
+  "start": 171,
+  "end": 174,
+  "type": "4/N"
+ },
+ "31": {
+  "name": "Design Load",
+  "start": 175,
+  "end": 175,
+  "type": "1/N"
+ },
+ "32": {
+  "name": "Approach Roadway Width",
+  "start": 176,
+  "end": 179,
+  "type": "4/N"
+ },
+ "33": {
+  "name": "Bridge Median",
+  "start": 180,
+  "end": 180,
+  "type": "1/N"
+ },
+ "34": {
+  "name": "Skew",
+  "start": 181,
+  "end": 182,
+  "type": "2/N"
+ },
+ "35": {
+  "name": "Structure Flared",
+  "start": 183,
+  "end": 183,
+  "type": "1/N"
+ },
+ "36": {
+  "name": "Traffic Safety Features",
+  "start": 184,
+  "end": 187,
+  "type": "4/AN"
+ },
+ "36A": {
+  "name": "Bridge Railings",
+  "start": 184,
+  "end": 184,
+  "type": "1/AN"
+ },
+ "36B": {
+  "name": "Transitions",
+  "start": 185,
+  "end": 185,
+  "type": "1/AN"
+ },
+ "36C": {
+  "name": "Approach Guardrail",
+  "start": 186,
+  "end": 186,
+  "type": "1/AN"
+ },
+ "36D": {
+  "name": "Approach Guardrail Ends",
+  "start": 187,
+  "end": 187,
+  "type": "1/AN"
+ },
+ "37": {
+  "name": "Historical significance",
+  "start": 188,
+  "end": 188,
+  "type": "1/N"
+ },
+ "38": {
+  "name": "Navigation Control",
+  "start": 189,
+  "end": 189,
+  "type": "1/AN"
+ },
+ "39": {
+  "name": "Navigation Vertical Clearance",
+  "start": 190,
+  "end": 193,
+  "type": "4/N"
+ },
+ "40": {
+  "name": "Navigation Horizontal Clearance",
+  "start": 194,
+  "end": 198,
+  "type": "5/N"
+ },
+ "41": {
+  "name": "Structure Open/Posted/Closed",
+  "start": 199,
+  "end": 199,
+  "type": "1/AN"
+ },
+ "42": {
+  "name": "Type Of Service",
+  "start": 200,
+  "end": 201,
+  "type": "2/N"
+ },
+ "42A": {
+  "name": "Type of Service On Bridge",
+  "start": 200,
+  "end": 200,
+  "type": "1/N"
+ },
+ "42B": {
+  "name": "Type of Service Under Bridge",
+  "start": 201,
+  "end": 201,
+  "type": "1/N"
+ },
+ "43": {
+  "name": "Structure Type, Main",
+  "start": 202,
+  "end": 204,
+  "type": "3/N"
+ },
+ "43A": {
+  "name": "Kind of Material/Design",
+  "start": 202,
+  "end": 202,
+  "type": "1/N"
+ },
+ "43B": {
+  "name": "Type of Design/Construction",
+  "start": 203,
+  "end": 204,
+  "type": "2/N"
+ },
+ "44": {
+  "name": "Structure Type, Approach Spans",
+  "start": 205,
+  "end": 207,
+  "type": "3/N"
+ },
+ "44A": {
+  "name": "Kind of Material/Design",
+  "start": 205,
+  "end": 205,
+  "type": "1/N"
+ },
+ "44B": {
+  "name": "Type of Design/Construction",
+  "start": 206,
+  "end": 207,
+  "type": "2/N"
+ },
+ "45": {
+  "name": "Number Of Spans In Main Unit",
+  "start": 208,
+  "end": 210,
+  "type": "3/N"
+ },
+ "46": {
+  "name": "Number Of Approach Spans",
+  "start": 211,
+  "end": 214,
+  "type": "4/N"
+ },
+ "47": {
+  "name": "Inventory Rte Total Horz Clearance",
+  "start": 215,
+  "end": 217,
+  "type": "3/N"
+ },
+ "48": {
+  "name": "Length Of Maximum Span",
+  "start": 218,
+  "end": 222,
+  "type": "5/N"
+ },
+ "49": {
+  "name": "Structure Length",
+  "start": 223,
+  "end": 228,
+  "type": "6/N"
+ },
+ "50": {
+  "name": "Curb/Sidewalk Widths",
+  "start": 229,
+  "end": 234,
+  "type": "6/N"
+ },
+ "50A": {
+  "name": "Left Curb/Sidewalk Width",
+  "start": 229,
+  "end": 231,
+  "type": "3/N"
+ },
+ "50B": {
+  "name": "Right Curb/Sidewalk Width",
+  "start": 232,
+  "end": 234,
+  "type": "3/N"
+ },
+ "51": {
+  "name": "Bridge Roadway Width Curb-To-Curb",
+  "start": 235,
+  "end": 238,
+  "type": "4/N"
+ },
+ "52": {
+  "name": "Deck Width, Out-To-Out",
+  "start": 239,
+  "end": 242,
+  "type": "4/N"
+ },
+ "53": {
+  "name": "Min Vert Clear Over Bridge Roadway",
+  "start": 243,
+  "end": 246,
+  "type": "4/N"
+ },
+ "54": {
+  "name": "Minimum Vertical Underclearance",
+  "start": 247,
+  "end": 251,
+  "type": "5/AN"
+ },
+ "54A": {
+  "name": "Reference Feature",
+  "start": 247,
+  "end": 247,
+  "type": "1/AN"
+ },
+ "54B": {
+  "name": "Minimum Vertical Underclearance",
+  "start": 248,
+  "end": 251,
+  "type": "4/N"
+ },
+ "55": {
+  "name": "Min Lateral Underclear On Right",
+  "start": 252,
+  "end": 255,
+  "type": "4/AN"
+ },
+ "55A": {
+  "name": "Reference Feature",
+  "start": 252,
+  "end": 252,
+  "type": "1/AN"
+ },
+ "55B": {
+  "name": "Minimum Lateral Underclearance",
+  "start": 253,
+  "end": 255,
+  "type": "3/N"
+ },
+ "56": {
+  "name": "Min Lateral Underclear On Left",
+  "start": 256,
+  "end": 258,
+  "type": "3/N"
+ },
+ "58": {
+  "name": "Deck",
+  "start": 259,
+  "end": 259,
+  "type": "1/AN"
+ },
+ "59": {
+  "name": "Superstructure",
+  "start": 260,
+  "end": 260,
+  "type": "1/AN"
+ },
+ "60": {
+  "name": "Substructure",
+  "start": 261,
+  "end": 261,
+  "type": "1/AN"
+ },
+ "61": {
+  "name": "Channel/Channel Protection",
+  "start": 262,
+  "end": 262,
+  "type": "1/AN"
+ },
+ "62": {
+  "name": "Culverts",
+  "start": 263,
+  "end": 263,
+  "type": "1/AN"
+ },
+ "63": {
+  "name": "Method Used To Determine Operating Rating",
+  "start": 264,
+  "end": 264,
+  "type": "1/N"
+ },
+ "64": {
+  "name": "Operating Rating",
+  "start": 265,
+  "end": 267,
+  "type": "3/N"
+ },
+ "65": {
+  "name": "Method Used To Determine Inventory Rating",
+  "start": 268,
+  "end": 268,
+  "type": "1/N"
+ },
+ "66": {
+  "name": "Inventory Rating",
+  "start": 269,
+  "end": 271,
+  "type": "3/N"
+ },
+ "67": {
+  "name": "Structural Evaluation",
+  "start": 272,
+  "end": 272,
+  "type": "1/AN"
+ },
+ "68": {
+  "name": "Deck Geometry",
+  "start": 273,
+  "end": 273,
+  "type": "1/AN"
+ },
+ "69": {
+  "name": "Underclear, Vertical & Horizontal",
+  "start": 274,
+  "end": 274,
+  "type": "1/AN"
+ },
+ "70": {
+  "name": "Bridge Posting",
+  "start": 275,
+  "end": 275,
+  "type": "1/N"
+ },
+ "71": {
+  "name": "Waterway Adequacy",
+  "start": 276,
+  "end": 276,
+  "type": "1/AN"
+ },
+ "72": {
+  "name": "Approach Roadway Alignment",
+  "start": 277,
+  "end": 277,
+  "type": "1/AN"
+ },
+ "75": {
+  "name": "Type of Work",
+  "start": 278,
+  "end": 280,
+  "type": "3/N"
+ },
+ "75A": {
+  "name": "Type of Work Proposed",
+  "start": 278,
+  "end": 279,
+  "type": "2/N"
+ },
+ "75B": {
+  "name": "Work Done By",
+  "start": 280,
+  "end": 280,
+  "type": "1/AN"
+ },
+ "76": {
+  "name": "Length Of Structure Improvement",
+  "start": 281,
+  "end": 286,
+  "type": "6/N"
+ },
+ "90": {
+  "name": "Inspection Date",
+  "start": 287,
+  "end": 290,
+  "type": "4/N"
+ },
+ "91": {
+  "name": "Designated Inspection Frequency",
+  "start": 291,
+  "end": 292,
+  "type": "2/N"
+ },
+ "92": {
+  "name": "Critical Feature Inspection",
+  "start": 293,
+  "end": 301,
+  "type": "9/AN"
+ },
+ "92A": {
+  "name": "Fracture Critical Details",
+  "start": 293,
+  "end": 295,
+  "type": "3/AN"
+ },
+ "92B": {
+  "name": "Underwater Inspection",
+  "start": 296,
+  "end": 298,
+  "type": "3/AN"
+ },
+ "92C": {
+  "name": "Other Special Inspection",
+  "start": 299,
+  "end": 301,
+  "type": "3/AN"
+ },
+ "93": {
+  "name": "Critical Feature Inspection Dates",
+  "start": 302,
+  "end": 313,
+  "type": "12/AN"
+ },
+ "93A": {
+  "name": "Fracture Critical Details Date",
+  "start": 302,
+  "end": 305,
+  "type": "4/AN"
+ },
+ "93B": {
+  "name": "Underwater Inspection Date",
+  "start": 306,
+  "end": 309,
+  "type": "4/AN"
+ },
+ "93C": {
+  "name": "Other Special Inspection Date",
+  "start": 310,
+  "end": 313,
+  "type": "4/AN"
+ },
+ "94": {
+  "name": "Bridge Improvement Cost",
+  "start": 314,
+  "end": 319,
+  "type": "6/N"
+ },
+ "95": {
+  "name": "Roadway Improvement Cost",
+  "start": 320,
+  "end": 325,
+  "type": "6/N"
+ },
+ "96": {
+  "name": "Total Project Cost",
+  "start": 326,
+  "end": 331,
+  "type": "6/N"
+ },
+ "97": {
+  "name": "Year Of Improvement Cost Estimate",
+  "start": 332,
+  "end": 335,
+  "type": "4/N"
+ },
+ "98": {
+  "name": "Border Bridge",
+  "start": 336,
+  "end": 340,
+  "type": "5/AN"
+ },
+ "98A": {
+  "name": "Neighboring State Code",
+  "start": 336,
+  "end": 338,
+  "type": "3/AN"
+ },
+ "98B": {
+  "name": "Percent Responsibility",
+  "start": 339,
+  "end": 340,
+  "type": "2/N"
+ },
+ "99": {
+  "name": "Border Bridge Structure Number",
+  "start": 341,
+  "end": 355,
+  "type": "15/AN"
+ },
+ "100": {
+  "name": "STRAHNET Highway Designation",
+  "start": 356,
+  "end": 356,
+  "type": "1/N"
+ },
+ "101": {
+  "name": "Parallel Structure Designation",
+  "start": 357,
+  "end": 357,
+  "type": "1/AN"
+ },
+ "102": {
+  "name": "Direction Of Traffic",
+  "start": 358,
+  "end": 358,
+  "type": "1/N"
+ },
+ "103": {
+  "name": "Temporary Structure Designation",
+  "start": 359,
+  "end": 359,
+  "type": "1/AN"
+ },
+ "104": {
+  "name": "Highway System Of Inventory Route",
+  "start": 360,
+  "end": 360,
+  "type": "1/N"
+ },
+ "105": {
+  "name": "Federal Lands Highways",
+  "start": 361,
+  "end": 361,
+  "type": "1/N"
+ },
+ "106": {
+  "name": "Year Reconstructed",
+  "start": 362,
+  "end": 365,
+  "type": "4/N"
+ },
+ "107": {
+  "name": "Deck Structure Type",
+  "start": 366,
+  "end": 366,
+  "type": "1/AN"
+ },
+ "108": {
+  "name": "Wearing Surface/Protective System",
+  "start": 367,
+  "end": 369,
+  "type": "3/AN"
+ },
+ "108A": {
+  "name": "Type of Wearing Surface",
+  "start": 367,
+  "end": 367,
+  "type": "1/AN"
+ },
+ "108B": {
+  "name": "Type of Membrane",
+  "start": 368,
+  "end": 368,
+  "type": "1/AN"
+ },
+ "108C": {
+  "name": "Deck Protection",
+  "start": 369,
+  "end": 369,
+  "type": "1/AN"
+ },
+ "109": {
+  "name": "AVERAGE DAILY TRUCK TRAFFIC",
+  "start": 370,
+  "end": 371,
+  "type": "2/N"
+ },
+ "110": {
+  "name": "DESIGNATED NATIONAL NETWORK",
+  "start": 372,
+  "end": 372,
+  "type": "1/N"
+ },
+ "111": {
+  "name": "PIER/ABUTMENT PROTECTION",
+  "start": 373,
+  "end": 373,
+  "type": "1/N"
+ },
+ "112": {
+  "name": "NBIS BRIDGE LENGTH",
+  "start": 374,
+  "end": 374,
+  "type": "1/AN"
+ },
+ "113": {
+  "name": "SCOUR CRITICAL BRIDGES",
+  "start": 375,
+  "end": 375,
+  "type": "1/AN"
+ },
+ "114": {
+  "name": "FUTURE AVERAGE DAILY TRAFFIC",
+  "start": 376,
+  "end": 381,
+  "type": "6/N"
+ },
+ "115": {
+  "name": "YEAR OF FUTURE AVG DAILY TRAFFIC",
+  "start": 382,
+  "end": 385,
+  "type": "4/N"
+ },
+ "116": {
+  "name": "MINIMUM NAVIGATION VERTICAL CLEARANCE VERTICAL LIFT BRIDGE",
+  "start": 386,
+  "end": 389,
+  "type": "4/N"
+ },
+ "CAT10": {
+  "name": "Bridge Condition* (as defined by 23 CFR 490 Subpart D.)",
+  "start": 434,
+  "end": 434,
+  "type": "1/AN"
+ },
+ "CAT23": {
+  "name": "Lowest Condition Code* (lowest value of Items 58, 59, 60, and 62.)",
+  "start": 435,
+  "end": 435,
+  "type": "1/AN"
+ },
+ "CAT29": {
+  "name": "Deck Area* (as defined by 23 CFR 490 Subpart D).",
+  "start": 436,
+  "end": 445,
+  "type": "10/N"
+ }
+}

@@ -1,0 +1,59 @@
+variable,type,unit_or_codes,coding_guide_1992_2025,snbi_2026,notes
+year,integer,calendar year,NBI submittal year (file year),NBI submittal year (file year),Panel partition key (folder year=YYYY).
+bridge_uid,string,SS:number,"two-digit state FIPS, a colon, and the structure number the bridge had when first seen",same,Stable identifier across years and across renumberings (see link_method). A ~YYYY suffix marks a number reused for a different bridge.
+state_fips,integer,2-digit state FIPS,Item 1 (first two digits),B.L.01,Item 1 carries a third digit (FHWA region) that is dropped.
+bridge_id,string,as submitted,Item 8 (spaces trimmed),B.ID.01,Structure number exactly as submitted.
+link_method,string,first_year | exact | exact_gap | location | location_lookback | leading_zeros | previous_id | new,How the record was linked to earlier years,same (leading_zeros and previous_id only in 2026),exact: same number as the year before; exact_gap: same number after a gap of 2+ years; location: unique match within 100 m with year built within 1 year and length within 20%; location_lookback: the same rule using a record or a location from up to 3 years earlier; leading_zeros: equal after removing leading zeros; previous_id: through B.ID.03; new: not found.
+previous_id,string,as submitted,(empty),B.ID.03,Previous bridge number reported in SNBI.
+source_format,string,CG | SNBI,CG = 1995 Coding Guide record,SNBI = Specifications for the National Bridge Inventory record,Format of the source record.
+format_transition,boolean,True for 2026,,,2026 is the first SNBI year. Year-to-year changes 2025 to 2026 mix real change with the change of format.
+county,integer,3-digit county FIPS,Item 3,B.L.02,
+lat,float,decimal degrees,Item 16 decoded (see coord_encoding),B.L.05,Null when impossible or outside the state's bounding box. bridges.parquet gives the best location per bridge.
+lon,float,decimal degrees (west negative),Item 17 decoded,B.L.06,
+coord_encoding,string,dms | decimal | dms_repaired | decimal_repaired,How Items 16/17 were decoded for this record,decimal,Some state-years submitted decimal degrees in the DMS field; see README.
+owner,string,SNBI owner code (e.g. S01 State DOT; L01 county),Item 22 mapped with FHWA's Detailed Code Mapping for B.CL.01,B.CL.01,Coding Guide owners are expressed in SNBI codes so both eras share one scale.
+nhs,boolean,True = on the National Highway System,Item 104 = 1,B.H.03 = Y on the H01 feature,
+year_built,integer,year,Item 27,B.W.01,Null when outside 1700 to file year + 1.
+year_reconstructed,integer,year,Item 106 (0 = never),"latest year of reported work (B.W.02) other than the yearly ""no work"" entry (B.W.03 = 0)","FHWA maps Item 106 to B.W.02. Native SNBI records report every kind of work (deck; joints; railings...), a broader notion than Item 106; see work_code_snbi. Null when before year_built or after file year + 1."
+adt,integer,vehicles per day,Item 29,B.H.09 on the H01 feature,
+adt_year,integer,year,Item 30,B.H.11,
+material_class,string,CR concrete; CP prestressed concrete; S steel; T timber; M masonry; AI aluminum/iron/other; X other,Item 43A grouped,B.SP.04 of the main span set grouped,Common denominator of both material codings.
+spans_main,integer,count,Item 45,B.SP.02 of the main span set,
+max_span_ft,float,feet,Item 48 (tenths of a metre) converted,B.G.03,
+length_ft,float,feet,Item 49 (tenths of a metre) converted,B.G.02,
+deck_width_ft,float,feet,Item 52 converted (null when 0),B.G.05,
+deck_area_sqft,float,square feet,Item 49 x Item 52 (Item 32 when Item 52 = 0) converted,B.G.16,Same rule FHWA uses for its Good/Fair/Poor area tables.
+deck,string,0-9 or N,Item 58,B.C.01,Condition ratings are kept exactly as reported.
+superstructure,string,0-9 or N,Item 59,B.C.02,
+substructure,string,0-9 or N,Item 60,B.C.03,
+channel,string,0-9 or N,Item 61,B.C.09,SNBI redefined the channel rating; compare across 2025 to 2026 with care (format_transition).
+culvert,string,0-9 or N,Item 62,B.C.04,
+lowest_rating,string,0-9,lowest of deck/superstructure/substructure/culvert,same rule,Computed the same way in every year.
+condition_class,string,G | F | P,computed: lowest >= 7 Good; <= 4 Poor; else Fair,same rule,23 CFR 490 Subpart D rule; computed identically for every year so the series is consistent.
+condition_class_reported,string,G | F | P,CAT10 (2017-2025 only),B.C.12,FHWA's own field where it exists.
+posting_class,string,OPEN | POSTED | POSTING_NEEDED | CLOSED | NOT_OPEN | OTHER (unrecognized code),Item 41 grouped,latest B.PS.01 grouped,
+routine_insp_ym,integer,YYYYMM,Item 90 (MMYY),"latest routine inspection (B.IE.01 = 2); if none, the initial (1) or in-depth (6) inspection",Null in 2026 for bridges with no inspection event in the SNBI file (about 15%; several states list events only for bridges inspected since SNBI reporting began).
+insp_interval_months,integer,months,Item 91,B.IE.05,
+scour_critical,integer,1 = scour critical; 0 = not; null = unknown or not assessed,Item 113 in 0-3 = 1; 4/5/7/8/9/N = 0,B.AP.03 C or D = 1; A/B/E = 0; B.C.11 = N gives 0,
+inv_rf,float,rating factor,Item 66 / 32.4 (rating-factor methods 6/7/8/D/E/F) or / 32.67 (others),B.LR.05,FHWA crosswalk rule for B.LR.05. Capped at 3.06 to 3.08 by the 3-digit Coding Guide field.
+opr_rf,float,rating factor,Item 64 converted the same way,B.LR.06,
+rating_method,string,as submitted,Item 65,B.LR.04,Codes differ between formats.
+material_code_snbi,string,SNBI code,(empty),B.SP.04 of the main span set,Raw SNBI code including temporary -T codes.
+scour_code_snbi,string,SNBI code,(empty),B.C.11,
+scour_vuln_snbi,string,SNBI code,(empty),B.AP.03,
+posting_code_snbi,string,SNBI code,(empty),latest B.PS.01,
+work_code_snbi,string,SNBI code(s),(empty),B.W.03 of the latest reported work event,"Work-type codes joined by |, e.g. DK3|SP3|SB3."
+temp_codes,integer,count,0,number of temporary (-T) codes in the record's main fields,Temporary codes are allowed in 2026-2027 while states finish the transition.
+functional_class,integer,1 Interstate; 2 other freeway or expressway; 3 other principal arterial; 4 minor arterial; 5 collector (major or minor); 7 local,Item 26 mapped with FHWA's Detailed Code Mapping,B.H.01 on the H01 feature (6 folded into 5),Major and minor collectors are merged because Item 26 does not separate them in urban areas.
+urban,boolean,True = urban,Item 26 in 11-19,B.H.02 is not 99999,Null in 2026 where the state left B.H.02 empty.
+lanes_on,integer,lanes carried by the bridge,Item 28A,B.H.08 on the H01 feature,
+detour_mi,float,miles; 999 = 199 km or more,Item 19 (km) converted to the nearest mile,B.H.17 on the H01 feature,FHWA crosswalk rule: 199 becomes 999.
+aadt_truck,integer,trucks per day,Item 29 x Item 109 / 100,B.H.10 on the H01 feature,FHWA crosswalk rule for B.H.10.
+skew_deg,integer,degrees; 99 = major variation in skew,Item 34,B.G.11,
+design_type,string,SNBI span type code (e.g. G02; S01; GB-T),Item 43B mapped with FHWA's Detailed Code Mapping (mostly temporary -T codes),B.SP.06 of the main span set,Codes ending in -T are FHWA transition codes that cover several SNBI codes.
+design_class,string,slab | girder | box_girder | frame | truss | arch | cable | movable | culvert | other,from design_type; culvert when Item 43B = 19,from design_type; culvert when the main span set is a culvert set (B.SP.01 starts with C) or a pipe,Common denominator of both codings.
+deck_type,string,concrete_cip | concrete_precast | steel | timber | aluminum | other | none,Item 107 grouped,B.SP.09 of the main span set grouped,none = no deck (culverts and filled structures).
+wearing_surface,string,none | concrete_monolithic | concrete_overlay | polymer | bituminous | timber | gravel | other,Item 108A grouped,B.SP.10 of the main span set grouped,Null when the structure has no deck.
+deck_protection,string,none | membrane | admixture | coating | other,Items 108B and 108C with FHWA's rule for B.SP.11,B.SP.11 of the main span set grouped,coating appears only in SNBI records.
+rebar_protection,string,none | epoxy | galvanized | other_coating | cathodic | corrosion_resistant_bar | other,Item 108C grouped with FHWA's rule for B.SP.12,B.SP.12 of the main span set grouped,"corrosion_resistant_bar (stainless, high-chromium, FRP) appears only in SNBI records."
+dup_id_in_year,boolean,True = the bridge number appears more than once in this state-year,,,Usually twin structures or federal and state copies; excluded from transitions.

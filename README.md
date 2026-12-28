@@ -4,7 +4,7 @@
 
 **Version 1.1.0 · Released 2026-12-06 · License CC BY 4.0**
 
-This repository holds the code, documentation, figures, validation tables and a small sample. The full data (2.0 GB) are on Zenodo: [https://doi.org/10.5281/zenodo.24915907](https://doi.org/10.5281/zenodo.24915907). 
+This repository holds the code, documentation, figures, validation tables and a small sample. The full data (2.0 GB) are on Zenodo: [https://doi.org/10.5281/zenodo.24915907](https://doi.org/10.5281/zenodo.24915907). A copy of the Parquet files is on [Kaggle](https://www.kaggle.com/datasets/fabtalukder/bridgespan-us-bridge-inventory-panel-1992-2026). 
 
 ## Use it online: BridgeSpan Explorer
 
